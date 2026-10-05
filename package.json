@@ -1,0 +1,50 @@
+{
+  "name": "neurosciencebook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Neuroscience Fundamentals: Biological Components for Artificial Intelligence \u2014 source for neurosciencebook.com",
+  "type": "module",
+  "license": "CC-BY-NC-ND-3.0",
+  "author": "Javier Luraschi",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs",
+    "epub": "node tools/build.mjs --epub",
+    "pdf": "node tools/build.mjs --pdf",
+    "all": "node tools/build.mjs --epub --pdf",
+    "preview": "node tools/dev.mjs --no-watch",
+    "check": "node tools/check.mjs",
+    "covers": "node tools/covers.mjs",
+    "shoot": "node tools/shoot.mjs",
+    "figure": "node tools/figure.mjs"
+  },
+  "dependencies": {
+    "chokidar": "^5.0.0",
+    "fontkit": "^2.0.4",
+    "github-slugger": "^2.0.0",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-select": "^6.0.4",
+    "hast-util-to-html": "^9.0.5",
+    "hast-util-to-string": "^3.0.1",
+    "hast-util-to-xast": "^3.0.1",
+    "hastscript": "^9.0.1",
+    "jszip": "^3.10.2",
+    "mdast-util-to-string": "^4.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "remark-smartypants": "^3.0.3",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.1.0",
+    "xast-util-to-xml": "^4.0.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

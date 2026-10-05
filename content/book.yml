@@ -1,0 +1,56 @@
+# Book metadata and table of contents.
+# Chapters with a `file` are built and published; the others are listed as planned.
+
+title: Neuroscience Book
+subtitle: For AI Engineers
+author: Javier Luraschi
+author_url: https://x.com/javierluraschi
+author_role: founder of
+affiliation:
+  name: Hal9
+  url: https://hal9.com
+# Used when git history is unavailable; otherwise the first commit date is used.
+started: 2020-02-23
+url: https://neurosciencebook.com
+language: en
+description: >-
+  The building blocks discovered by neuroscience — the brain's parts, cells,
+  signals, circuits, and learning rules — distilled for engineers who build
+  intelligent systems.
+license:
+  name: CC BY-NC-ND 3.0 US
+  url: https://creativecommons.org/licenses/by-nc-nd/3.0/us/
+based_on:
+  title: Principles of Neural Science
+  edition: 6th edition
+  editors: Eric R. Kandel, John D. Koester, Sarah H. Mack, and Steven A. Siegelbaum
+  publisher: McGraw Hill
+  year: 2021
+
+# File names of the downloadable editions (built with `npm run all`).
+downloads:
+  epub: neuroscience-book.epub
+  pdf: neuroscience-book.pdf
+
+chapters:
+  - file: chapters/brain.md
+  - title: Neurons
+    summary: Membranes, ion channels, and how the action potential is generated.
+  - title: Synapses
+    summary: Electrical and chemical transmission, integration, and neuromodulation.
+  - title: Cognition
+    summary: How distributed circuits give rise to thought.
+  - title: Perception
+    summary: From receptors to representations in touch, vision, hearing, smell, and taste.
+  - title: Movement
+    summary: Motor units, reflexes, motor cortex, the cerebellum, and the basal ganglia.
+  - title: Consciousness
+    summary: Unconscious and conscious processing of information.
+  - title: Behavior
+    summary: Development, and how behavior emerges as the nervous system wires itself.
+  - title: Learning
+    summary: Memory, language, and the cellular basis of learning.
+  - title: Civilization
+    summary: A world built by and for human brains, and where artificial systems fit in.
+  - title: Models
+    summary: Models that sit between neuroscience and artificial intelligence.

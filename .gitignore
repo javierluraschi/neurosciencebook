@@ -1,1 +1,8 @@
+/node_modules
+/dist
+/.shots
+/source
 /pdf
+.DS_Store
+/dist.*
+/.cache
