@@ -1,0 +1,49 @@
+# Builds the website, EPUB, and PDF, and deploys them to Cloudish on every push
+# to master (or on demand from the Actions tab). Needs the CLOUDISH_API_KEY
+# repository secret. See tools/deploy.mjs and deploy/.
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the home page counts years from the first commit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install WeasyPrint (for the PDF)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+          pip install weasyprint==65.1
+
+      - run: npm ci
+
+      - name: Build website, EPUB, and PDF
+        run: npm run all
+
+      - name: Deploy to Cloudish
+        run: npm run deploy
+        env:
+          CLOUDISH_API_KEY: ${{ secrets.CLOUDISH_API_KEY }}

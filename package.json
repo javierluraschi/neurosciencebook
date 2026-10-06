@@ -2,7 +2,7 @@
   "name": "neurosciencebook",
   "version": "0.1.0",
   "private": true,
-  "description": "Neuroscience Fundamentals: Biological Components for Artificial Intelligence \u2014 source for neurosciencebook.com",
+  "description": "Neuroscience Fundamentals: Biological Components for Artificial Intelligence — source for neurosciencebook.com",
   "type": "module",
   "license": "CC-BY-NC-ND-3.0",
   "author": "Javier Luraschi",
@@ -19,7 +19,8 @@
     "check": "node tools/check.mjs",
     "covers": "node tools/covers.mjs",
     "shoot": "node tools/shoot.mjs",
-    "figure": "node tools/figure.mjs"
+    "figure": "node tools/figure.mjs",
+    "deploy": "node tools/deploy.mjs"
   },
   "dependencies": {
     "chokidar": "^5.0.0",

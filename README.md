@@ -102,9 +102,26 @@ target, highlight on hover on the web.
 
 ## Deploying
 
-The site is plain static files. On Cloudflare Pages, Netlify, or Vercel use
-build command `npm run build` (or `npm run all` where WeasyPrint is available)
-and output directory `dist`. Point `neurosciencebook.com` at the host.
+The site runs on [Cloudish](https://cloudish.ai) as a small nginx container
+(`deploy/Dockerfile`, `deploy/nginx.conf`) serving the contents of `dist/`.
+Every push to `master` deploys: the GitHub Actions workflow
+(`.github/workflows/deploy.yml`) builds the website, EPUB, and PDF, then runs
+`npm run deploy`, which uploads `dist/` and waits for Cloudish to build and
+start the new version. The workflow reads the API key from the
+`CLOUDISH_API_KEY` repository secret.
+
+To deploy from your machine instead, put the key in a gitignored `.env` file
+(`CLOUDISH_API_KEY=...`) and run:
+
+```sh
+npm run all && npm run deploy
+```
+
+The project is `neurosciencebook/neurosciencebook` on Cloudish, served at
+`neurosciencebook.com`; `www.neurosciencebook.com` redirects there. DNS is in
+Route 53: the apex has an A record for `do.cloudish.ai`'s address, and `www` is
+a CNAME to `do.cloudish.ai`. The site is plain static files, so any static
+host works too: build with `npm run all` and serve `dist/`.
 
 ## License
 
